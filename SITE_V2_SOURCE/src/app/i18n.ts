@@ -11,12 +11,12 @@ const es = {
   langSwitchAria: 'Switch to English',
   tryCase: 'Probar un caso',
 
-  heroKicker: 'Propuesta de investigación · preprint v4.2 · sin revisión por pares',
+  heroKicker: 'Gustavo Mora · Investigación independiente',
   heroTitle: 'Un agente capaz no siempre debería actuar.',
-  heroLine: 'Si le piden «envíe el borrador a Compras» y hay dos contactos posibles, lo prudente es preguntar. Esta propuesta reúne en una misma regla cuándo conviene actuar, preguntar o abstenerse, y cómo evaluar si la confianza del agente merece esa autonomía.',
-  heroCta: 'Ver tres decisiones',
-  heroCta2: 'Explorar el cerebro',
-  heroStatus: 'Modelo derivado · simulaciones ilustrativas · experimentos no ejecutados',
+  heroLine: '¿Cuándo debería un agente actuar, preguntar o abstenerse? Explora cómo cambia la decisión según lo que entiende y lo que cuesta equivocarse.',
+  heroCta: 'Probar el laboratorio',
+  heroCta2: 'Ver investigación',
+  heroStatus: 'Preprint v4.2 · Sin revisión por pares · Simulaciones ilustrativas',
   heroPolicy: 'Política del manuscrito (§3): si la pregunta no aclara, el agente actúa igual.',
   heroVizAlt: (label: string, p: string, act: string, pstar: string) =>
     `Instrumento ilustrativo: un arco de 0 a 1 coloreado según la decisión del modelo. Caso «${label}», p = ${p}: ${act}. Umbral p* = ${pstar}. Valores hipotéticos.`,
@@ -170,7 +170,7 @@ const es = {
   cite: 'Cómo citar',
   citeText: 'Mora, G. (2026). Orquestación condicionada con decisión calibrada: cuándo actuar, preguntar, escalar, abstenerse o recordar (versión 4.2). Preprint no revisado por pares. https://doi.org/10.5281/zenodo.24095743. https://gustavomora.github.io/Calibratedagent/',
   paper: 'v4.2, publicada en Zenodo (DOI 10.5281/zenodo.24095743); preprint, sin revisión por pares',
-  paperPdf: 'Leer el manuscrito (PDF, 22 páginas)',
+  paperPdf: 'Original en español (PDF, 22 páginas)',
   paperStatus: 'preprint, sin revisión por pares',
   footer: '© 2026 Gustavo Mora. three.js (MIT). Instrument Sans / Serif (SIL OFL 1.1).',
 
@@ -190,12 +190,12 @@ const en: Dict = {
   langSwitchAria: 'Cambiar a español',
   tryCase: 'Try a case',
 
-  heroKicker: 'Research proposal · preprint v4.2 · not peer reviewed',
+  heroKicker: 'Gustavo Mora · Independent research',
   heroTitle: 'A capable agent should not always act.',
-  heroLine: 'If asked to “send the draft to Purchasing” and there are two possible contacts, the prudent move is to ask. This proposal brings together, in one rule, when it pays to act, ask or abstain, and how to evaluate whether the agent’s confidence deserves that autonomy.',
-  heroCta: 'See three decisions',
-  heroCta2: 'Explore the brain',
-  heroStatus: 'Derived model · illustrative simulations · experiments not run',
+  heroLine: 'When should an agent act, ask or abstain? Explore how the decision changes with what it understands and the cost of a mistake.',
+  heroCta: 'Try the lab',
+  heroCta2: 'Explore research',
+  heroStatus: 'Preprint v4.2 · Not peer reviewed · Illustrative simulations',
   heroPolicy: 'Manuscript policy (§3): if the question does not clarify, the agent acts anyway.',
   heroVizAlt: (label: string, p: string, act: string, pstar: string) =>
     `Illustrative instrument: an arc from 0 to 1 coloured by the model’s decision. Case “${label}”, p = ${p}: ${act}. Threshold p* = ${pstar}. Hypothetical values.`,
@@ -349,7 +349,7 @@ const en: Dict = {
   cite: 'How to cite',
   citeText: 'Mora, G. (2026). Orquestación condicionada con decisión calibrada: cuándo actuar, preguntar, escalar, abstenerse o recordar (version 4.2). Preprint, not peer reviewed. https://doi.org/10.5281/zenodo.24095743. https://gustavomora.github.io/Calibratedagent/',
   paper: 'v4.2, published on Zenodo (DOI 10.5281/zenodo.24095743); preprint, not peer-reviewed',
-  paperPdf: 'Read the manuscript (PDF, 22 pages)',
+  paperPdf: 'Spanish original (PDF, 22 pages)',
   paperStatus: 'preprint, not peer-reviewed',
   footer: '© 2026 Gustavo Mora. three.js (MIT). Instrument Sans / Serif (SIL OFL 1.1).',
 

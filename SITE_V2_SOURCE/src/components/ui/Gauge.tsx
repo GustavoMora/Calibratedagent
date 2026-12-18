@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { fmt, regions, thresholds, type Action, type Params } from '../../domain/decisionModel';
+import { fmt, regions, type Action, type Params } from '../../domain/decisionModel';
 
 const CX = 100;
 const CY = 100;
@@ -30,14 +30,13 @@ interface Props {
  */
 export function Gauge({ params, p, action, label, ticks = false, lang = 'es' }: Props) {
   const regs = useMemo(() => regions(params, 500), [params]);
-  const th = thresholds(params);
-  const star = th.pStar > 0 && th.pStar < 1 ? th.pStar : null;
-  const marks = ticks
-    ? [
-        ...(th.hasAbstainZone ? [{ p: th.pA, text: `pₐ ${fmt(th.pA, 3, lang)}`, above: true }] : []),
-        ...(star !== null ? [{ p: star, text: `p* ${fmt(star, 3, lang)}`, above: false }] : []),
-      ]
-    : [];
+  // Mark only transitions between actions that actually win.
+  const marks = ticks ? regs.slice(1).map((region, i) => {
+    const previous = regs[i]!.action;
+    const symbol = region.action === 'ask' ? 'pₐ' : previous === 'ask' ? 'p*' : 'p₀';
+    return {p: region.from, text: symbol+' '+fmt(region.from, 3, lang), above: region.action === 'ask'};
+  }).filter(mark => mark.p > 0 && mark.p < 1) : [];
+  const star = regs.find(r => r.action === "act" && r.from > 0)?.from ?? null;
   const deg = ((Math.min(1, Math.max(0, p)) - 0.5) * 180).toFixed(2);
   return (
     <svg className="gauge" viewBox={ticks ? '0 -18 200 150' : '0 0 200 112'} width={ticks ? '100%' : undefined} height={ticks ? 'auto' : undefined} role="img" aria-label={label}>
@@ -51,7 +50,7 @@ export function Gauge({ params, p, action, label, ticks = false, lang = 'es' }: 
         return (
           <g key={m.text}>
             <line x1={x0} y1={y0} x2={x1} y2={y1} className="gauge-star" />
-            <text x={lx} y={m.above ? ly : ly + 4} textAnchor="middle" className="gauge-tick">
+            <text x={Math.max(24, Math.min(176, lx))} y={m.above ? ly : ly + 4} textAnchor="middle" className="gauge-tick">
               {m.text}
             </text>
           </g>

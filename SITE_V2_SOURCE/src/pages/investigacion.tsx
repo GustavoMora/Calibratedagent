@@ -208,10 +208,13 @@ function Research() {
               `All the technical detail in one place: equations, simulations, protocols, limits and sources. v4.2, published on Zenodo (DOI 10.5281/zenodo.24095743); preprint, not peer-reviewed. There are no confirmatory empirical results.`,
             )}
           </p>
+          <p><a className="btn" href="https://doi.org/10.5281/zenodo.24096176">
+            {L('Español e inglés en Zenodo · v4.2.1', 'English and Spanish on Zenodo · v4.2.1')} ↗︎
+          </a></p>
           {SHOW_PREPRINT_PDF && (
             <p>
               <a className="btn btn-primary" href={`../${PREPRINT_PDF}`}>
-                {L('Leer el manuscrito (PDF, 22 páginas)', 'Read the manuscript (PDF, 22 pages)')} <span aria-hidden="true">↓</span>
+                {L('Original en español (PDF, 22 páginas)', 'Spanish original (PDF, 22 pages)')} <span aria-hidden="true">↓</span>
               </a>{' '}
               <span className="note">
                 {L('preprint, sin revisión por pares', 'preprint, not peer-reviewed')}{' '}

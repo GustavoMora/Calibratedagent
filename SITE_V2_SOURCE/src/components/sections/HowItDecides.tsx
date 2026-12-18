@@ -85,6 +85,7 @@ export function HowItDecides() {
         <header className="chapter-head">
           <span className="kicker">{t.howKicker}</span>
           <h2>{t.howTitle}</h2>
+          <p className="note">{t.heroPolicy}</p>
         </header>
 
         <div className="how-grid">

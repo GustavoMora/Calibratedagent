@@ -1,3 +1,4 @@
+import { rounds, Report, type Answer } from '../components/lab/Challenge';
 import { LabExtras, DecisionFeedback } from '../components/lab/LabExtras';
 import { StrictMode, useEffect, useMemo, useState } from 'react';
 import { createRoot } from 'react-dom/client';
@@ -196,7 +197,10 @@ function Utilities({ u, best, lang }: { u: Record<Action, number>; best: Action;
   );
 }
 
+type Session = { index:number; answers:Answer[] };
+type ChallengeControls = { session: Session | null; start:()=>void; exit:()=>void; next:()=>void };
 export function LabView({
+  controls,
   scenario,
   lang,
   warning,
@@ -208,6 +212,7 @@ export function LabView({
   onCopy,
   copied,
 }: {
+  controls?: ChallengeControls;
   scenario: LabScenario | null;
   lang: 'es' | 'en';
   warning: boolean;
@@ -219,6 +224,8 @@ export function LabView({
   onCopy: () => void;
   copied: boolean;
 }) {
+  const session = controls?.session;
+  const es = lang === 'es';
   const [level, setLevel] = useState(scenario?.level ?? 1);
   useEffect(() => { if (scenario?.level) setLevel(scenario.level); }, [scenario?.level]);
   const t = copy[lang];
@@ -237,19 +244,29 @@ export function LabView({
       </a>
       <header className="site-header">
         <div className="hdr-inner">
-          <a className="brand" href="../">
+          <a className="brand" href={withLang("../",lang)}>
             Calibrated Agent
           </a>
+          <button type="button" className="btn btn-sm" onClick={()=>useStore.getState().setLang(es?'en':'es')}>{es?'EN':'ES'}</button>
           <a className="btn btn-sm" href={withLang('../#como-decide', lang)}>
-            {t.back}
+            {es?'Modelo':'Model'}
           </a>
         </div>
       </header>
       <main id="main" className="lab-main">
+        <div className="lab-choices modes" role="group" aria-label={es?'Modo':'Mode'}>
+          <button className="btn" aria-pressed={!session} onClick={controls?.exit}>{es?'Explorar':'Explore'}</button>
+          <button className="btn" aria-pressed={!!session} onClick={()=>!session && controls?.start()}>{es?'Ponerte a prueba':'Challenge yourself'} · 5</button>
+        </div>
         <p className="lab-band" role="note">
-          {t.band}
+          {es?'Laboratorio de decisiones · Escenarios sintéticos. La confianza es simulada. El modelo aún no tiene validación experimental.':'Decision lab · Synthetic scenarios. Confidence is simulated. Experimental validation is pending.'}
         </p>
-        <p>{t.how}</p>
+        {session && session.index === rounds.length && controls ? <Report answers={session.answers} lang={lang} restart={controls.start}/> : <>
+        {session ? <div className="progress" aria-live="polite">
+          <span>{es?'Desafío':'Challenge'} {session.index+1} / {rounds.length}</span>
+          <progress max={rounds.length} value={session.answers.length+(choice?1:0)}/>
+        </div> : <>
+        <p className="note">{es?'Elige primero o revela la decisión. Puedes cambiar los costos después.':'Choose first or reveal the decision. You can adjust costs afterwards.'}</p>
         <form
           className="lab-gen"
           onSubmit={(e) => {
@@ -262,7 +279,7 @@ export function LabView({
           </select></label><button type="submit" className="btn btn-primary">
             {t.generate}
           </button>
-        </form>
+        </form></>}
         {warning && (
           <p className="lab-warning" role="alert">
             {t.warning}
@@ -274,7 +291,7 @@ export function LabView({
               <p className="kicker">
                 <span className="tag tag-hypo">{t.hypo}</span>
               </p>
-              <h1 id="lab-a">{t.situation}</h1>
+              <h1 tabIndex={-1} id="lab-a">{t.situation}</h1>
               <p className="mono lab-id">
                 {t.scenarioWord} #s={scenario.seed} · gen v{scenario.version}{scenario.revision ? ` · rev ${scenario.revision}` : ''}
               </p>
@@ -302,10 +319,13 @@ export function LabView({
                   </button>
                 ))}
               </div>
-              {!revealed && <button type="button" className="btn btn-sm" onClick={onSkip}>
+              {!session && !revealed && <button type="button" className="btn btn-sm" onClick={onSkip}>
                 {t.skip}
               </button>}
               {choice && show && action && u && <DecisionFeedback choice={choice} best={action} u={u} lang={lang} />}
+              {session && choice && <button className="btn btn-primary advance" onClick={controls?.next}>
+                {session.index+1 === rounds.length ? (es?'Ver informe':'See report') : (es?'Siguiente situación':'Next situation')} →
+              </button>}
             </section>
 
             {show && action && params && th && u && (
@@ -385,6 +405,7 @@ U(act)=${fmt(utilities(scenario.p, params).act, 3, lang)} U(ask)=${fmt(utilities
             </button>
           </section>
         )}
+        </>}
       </main>
     </div>
   );
@@ -396,7 +417,8 @@ function LabPage() {
   const [warning, setWarning] = useState(false);
   const [scenario, setScenario] = useState<LabScenario | null>(() => generateScenario(42, undefined, 2));
   const [choice, setChoice] = useState<Action | null>(null);
-  const [revealed, setRevealed] = useState(true);
+  const [session,setSession] = useState<Session | null>(null);
+  const [revealed, setRevealed] = useState(false);
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
@@ -404,10 +426,10 @@ function LabPage() {
     setWarning(parsed.warning);
     const initial = parsed.scenario ?? (parsed.warning ? null : generateScenario(42, undefined, 2));
     setScenario(initial);
-    setRevealed(initial !== null);
+    setRevealed(false);
     if (parsed.lang === 'en') setLang('en');
-    document.title = copy[parsed.lang === 'en' ? 'en' : lang].title;
-  }, [setLang, lang]);
+  }, [setLang]);
+  useEffect(()=>{ document.documentElement.lang=lang; document.title=copy[lang].title; },[lang]);
 
   function publish(next: LabScenario, nextLang: 'es' | 'en') {
     const href = labHref(next, nextLang);
@@ -415,12 +437,21 @@ function LabPage() {
     setScenario(next);
     setWarning(false);
     setChoice(null);
-    setRevealed(true);
+    setRevealed(false);
     setCopied(false);
   }
 
+  function move(next:Session|null) {
+    setSession(next);
+    if (!next || next.index < rounds.length) publish(next ? rounds[next.index]! : generateScenario(42,undefined,2),lang);
+    window.scrollTo(0,0);
+    requestAnimationFrame(()=>document.querySelector<HTMLElement>('#results, #lab-a')?.focus({preventScroll:true}));
+  }
   return (
     <LabView
+      controls={{session, start:()=>move({index:0,answers:[]}), exit:()=>session && move(null),
+        next:()=>{if(session && choice && scenario) move({index:session.index+1, answers:[...session.answers,{choice,scenario}]});}
+      }}
       scenario={scenario}
       lang={lang}
       warning={warning}

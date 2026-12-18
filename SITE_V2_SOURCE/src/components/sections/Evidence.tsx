@@ -73,18 +73,20 @@ export function Author({ page = 'explorar' }: { page?: 'explorar' | 'investigaci
     <footer className="author" id="autor">
       <div className="wrap author-grid">
         <div>
-          <span className="kicker">{t.authorKicker}</span>
+          <img className="portrait" src={base+'gustavo-mora.webp'} alt="Gustavo Mora" width="1254" height="1254" loading="lazy" />
           <h2 className="author-name">Gustavo Mora</h2>
+          <details><summary>{lang === 'es' ? 'Trayectoria profesional' : 'Professional background'}</summary>
           <p className="note">{t.authorBioTitle}</p>
           {t.authorBio.map((paragraph) => (
             <p className="note" key={paragraph}>
               {paragraph}
             </p>
           ))}
+          </details>
           <p className="note">{t.authorRole}</p>
           <p>
             <a href="https://orcid.org/0009-0004-5276-3066" target="_blank" rel="noopener noreferrer">
-              ORCID 0009-0004-5276-3066 ↗
+              ORCID 0009-0004-5276-3066 ↗︎
             </a>
           </p>
           <p>
@@ -95,8 +97,23 @@ export function Author({ page = 'explorar' }: { page?: 'explorar' | 'investigaci
           <p className="note">{t.authorTeam}</p>
         </div>
         <div>
-          <h3 className="author-h">{t.cite}</h3>
-          <p className="cite mono">{t.citeText}</p>
+          <span className="kicker">{lang === 'es' ? 'Sobre el proyecto' : 'About the project'}</span>
+          <h2 className="story-title">{lang === 'es' ? 'Cómo empezó todo' : 'How it started'}</h2>
+          {lang === 'es' ? <>
+            <p>Durante años trabajé en calidad de datos en banca. Antes de tomar una decisión, había que preguntarse si podíamos confiar en los datos. Cuando empecé a trabajar con agentes de IA, la pregunta cambió. ¿Cuándo podemos confiarles la decisión?</p>
+            <p>En mi tiempo libre volví a las matemáticas para intentar responderla. Lo más difícil fue poner por escrito mis supuestos y aceptar que, si cambiaba uno de ellos, también podía cambiar mi respuesta.</p>
+            <p>Así nació el manuscrito que dio origen a Calibrated Agent. Construí el laboratorio para que cualquiera pudiera cambiar esos supuestos y poner a prueba la idea conmigo.</p>
+          </> : <>
+            <p>For years I worked in banking data quality. Before making a decision, we had to ask whether we could trust the data. When I started working with AI agents, the question changed. When can we trust them with the decision itself?</p>
+            <p>In my spare time, I went back to mathematics to look for an answer. The hard part was writing down my assumptions and accepting that changing just one could change my answer.</p>
+            <p>That question became the paper behind Calibrated Agent. I built the lab so anyone could change those assumptions and challenge the idea with me.</p>
+          </>}
+          <div className="tour">
+            <a href="https://doi.org/10.5281/zenodo.24096176">{lang === 'es' ? 'Preprint en español e inglés' : 'Spanish and English preprint'} · v4.2.1 ↗︎</a>
+            <a href="https://github.com/GustavoMora/Calibratedagent/tree/main">GitHub ↗︎</a>
+          </div>
+          <details><summary>{t.cite}</summary>
+          <p className="cite mono">{t.citeText}</p></details>
           <p className="paper-pending">
             <span className="tag tag-pending">PREPRINT</span> {t.paper}
           </p>

@@ -30,24 +30,28 @@ export function LabExtras({ scenario: s, lang }: { scenario: LabScenario; lang: 
   return <>
     <section className="card lab-block"><h2>{es ? 'Recorrido hipotético de la regla' : 'Hypothetical policy flow'}</h2>
       <p>{es ? 'Derivado del mismo escenario y de los parámetros congelados. No representa ejecución ni calibración real. Los vetos se explican por separado.' : 'Derived from the same scenario and frozen parameters. It does not represent execution or real calibration. Vetoes are explained separately.'}</p>
-      <svg className="lab-flow" viewBox="0 0 520 300" role="img" aria-label={`${es ? 'Esquema conceptual, no ejecución real' : 'Conceptual diagram, not real execution'}: ${flow.steps.map(x=>labels[x.node]).join(' → ')}`}>
-        <g fill="none" stroke="var(--muted)" strokeWidth="2">
-          <path d="M55 140 C120 140 125 65 200 65 S270 140 330 140 L450 140"/>
-          <path d="M55 140 C120 140 125 215 200 215 S270 140 330 140"/>
-          {flow.steps.length > 5 && <path d="M450 140 L450 250 L330 250"/>}
-        </g>
-        {flow.steps.map((step,i)=>{
-          const positions = [[55,140],[200,65],[200,215],[330,140],[450,140],[330,250]];
-          const [x,y] = positions[i]!;
-          const color = i === 3 ? 'var(--ask)' : i >= 4 ? `var(--${flow.outcome})` : 'var(--ink-2)';
-          return <g key={`${step.node}-${i}`}>
-            <circle cx={x} cy={y} r="27" fill={color} opacity={i <= flow.index ? '.18' : '.06'}/>
-            {i === flow.index && <circle cx={x} cy={y} r="30" fill="none" stroke={color} strokeWidth="2" strokeDasharray="5 5"/>}
-            <circle cx={x} cy={y} r="12" fill={color} opacity={i <= flow.index ? 1 : .4}/>
-            <text x={x} y={y! + (i===1 ? -35 : 40)} textAnchor="middle" fill="currentColor">{labels[step.node]}</text>
-          </g>;
-        })}
-      </svg>
+      <div className="brain-route">
+        <svg className="lab-flow" viewBox="0 0 340 242" role="img" aria-label={flow.steps.map(x=>labels[x.node]).join(' → ')}>
+          <defs><radialGradient id="pulse"><stop stopColor="currentColor" stopOpacity=".4"/><stop offset="1" stopColor="currentColor" stopOpacity="0"/></radialGradient></defs>
+          <g fill="none" stroke="currentColor" strokeWidth="1.2" opacity=".44">
+            <path d="M160 179Q139 176 120 190Q104 208 82 184C48 192 22 172 27 142C5 117 20 81 44 74Q58 36 96 38Q121 11 154 27Q185 8 216 29Q265 22 278 59Q318 71 313 109C335 142 300 177 265 170Q252 210 207 198L224 228L200 231L176 201Z"/>
+            <path d="M44 74Q89 60 83 99T120 143Q146 147 160 179M96 38Q85 58 125 67T135 110M154 27Q180 39 150 75M216 29Q170 50 186 98T163 142M278 59Q243 42 230 91Q217 121 191 119M313 109Q275 82 260 120Q245 148 206 138M27 142Q41 116 70 135T82 184M120 190Q114 169 91 166M265 170Q241 150 203 170Q187 177 176 201M259 182Q230 168 205 180M250 192Q232 181 213 190"/>
+          </g>
+          {flow.steps.map((step,i)=>{
+            const positions = [[46,114],[107,65],[149,128],[215,68],[275,129],[224,182]] as const;
+            const [x,y] = positions[i]!;
+            const prev = positions[i-1];
+            const color = i >= 4 ? 'var(--'+flow.outcome+')' : i===3 ? 'var(--ask)' : 'var(--ink)';
+            return <g key={step.node} color={color} opacity={i<=flow.index?1:.36}>
+              {prev && <line x1={prev[0]} y1={prev[1]} x2={x} y2={y} stroke="currentColor" strokeDasharray={i>flow.index?'3 5':undefined} strokeWidth="1.6"/>}
+              {i===flow.index && <circle cx={x} cy={y} r="41" fill="url(#pulse)"/>}
+              <circle cx={x} cy={y} r="13" stroke="currentColor" strokeWidth={i===flow.index?3:1} fill="var(--bg)"/>
+              <text x={x} y={y+5} textAnchor="middle" fill="currentColor" fontSize="13">{i+1}</text>
+            </g>;
+          })}
+        </svg>
+        <ol>{flow.steps.map((step,i)=><li key={step.node} aria-current={i===flow.index?'step':undefined}>{labels[step.node]}</li>)}</ol>
+      </div>
       <p aria-live="polite">{es ? 'Paso' : 'Step'} {flow.index+1}/{flow.steps.length}: {labels[flow.steps[flow.index]!.node]}</p>
       <div className="lab-choices"><button className="btn" disabled={flow.status==='done'} onClick={()=>setFlow(f=>stepFlow(f, SEGMENT_SECONDS))}>{es ? 'Siguiente paso' : 'Next step'}</button><button className="btn" onClick={()=>setFlow(makeFlow())}>{es ? 'Reiniciar recorrido' : 'Reset flow'}</button></div>
     </section>

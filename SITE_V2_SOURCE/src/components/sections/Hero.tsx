@@ -4,7 +4,7 @@ import { readPalette, rgb, type Palette } from '../../app/theme';
 import { scenarioById, scenarios } from '../../data';
 import { FROZEN, decide, fmt, thresholds, type Action, type RiskClass } from '../../domain/decisionModel';
 import { decideScenario } from '../../simulation/requestFlow';
-import { useStore } from '../../store/navigation';
+import { useStore, withLang } from '../../store/navigation';
 import { ActionChip } from '../ui/ActionChip';
 import './sections.css';
 
@@ -16,9 +16,9 @@ import './sections.css';
  * La aguja marca la p ilustrativa del caso. Nada de esto es una medición: son los tres casos hipotéticos.
  * Con prefers-reduced-motion se dibuja directamente el instrumento, quieto.
  */
-const T_ASSEMBLE = 2400;
-const T_HOLD = 1300;
-const T_MORPH = 1700;
+const T_ASSEMBLE = 1300;
+const T_HOLD = 600;
+const T_MORPH = 1050;
 const CYCLE_MS = 5200;
 
 interface Target {
@@ -336,15 +336,17 @@ export function Hero() {
           <h1 className="hero-title">{t.heroTitle}</h1>
           <p className="hero-line">{t.heroLine}</p>
           <div className="hero-ctas">
-            <a className="btn btn-primary" href="#casos">
-              {t.heroCta} <span aria-hidden="true">↓</span>
+            <a className="btn btn-primary" href={withLang('./laboratorio/', lang)}>
+              {t.heroCta} <span aria-hidden="true">↗︎</span>
             </a>
-            <a className="btn" href="#cerebro">
+            <a className="btn" href={withLang('./investigacion/', lang)}>
               {t.heroCta2}
             </a>
           </div>
           <p className="hero-status">{t.heroStatus}</p>
-          <p className="hero-status">{t.heroPolicy}</p>
+          <nav className="tour" aria-label={lang === 'es' ? 'Recorrido' : 'Tour'}>
+            <a href="#casos">{t.nav.cases} ↓</a><a href="#cerebro">{t.nav.brain}</a><a href="#evidencia">{t.nav.evidence}</a>
+          </nav>
         </div>
 
         <div className={`hero-viz ${gauge ? 'is-gauge' : ''}`}>
@@ -378,6 +380,7 @@ export function Hero() {
                   {String.fromCharCode(65 + i)}
                 </button>
               ))}
+              <button type="button" className="hero-case" aria-label={auto ? (lang === 'es' ? 'Pausar' : 'Pause') : (lang === 'es' ? 'Reanudar' : 'Resume')} onClick={()=>setAuto(!auto)}>{auto ? 'Ⅱ' : '▷'}</button>
             </div>
           </div>
           <p className="sr-only">{t.heroVizAlt(sc.label[lang], fmt(sc.p, 2, lang), t.act[action] ?? action, fmt(th.pStar, 3, lang))}</p>

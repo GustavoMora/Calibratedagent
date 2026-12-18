@@ -21,10 +21,7 @@ export function Header({ page }: Props) {
   const base = page === 'explorar' ? '' : '../';
   const links: [string, string][] = [
     ['inicio', t.nav.home],
-    ['casos', t.nav.cases],
-    ['como-decide', t.nav.how],
-    ['cerebro', t.nav.brain],
-    ['evidencia', t.nav.evidence],
+    ['casos', lang === 'es' ? 'Cómo funciona' : 'How it works'],
   ];
 
   // el tema elegido se refleja en <html data-theme> y en la barra del navegador
@@ -59,7 +56,7 @@ export function Header({ page }: Props) {
                 <li key={id}>
                   <a
                     href={href(id)}
-                    aria-current={page === 'explorar' && active === id ? 'true' : undefined}
+                    aria-current={page === 'explorar' && (active === id || (id === 'casos' && ['como-decide','cerebro'].includes(active))) ? 'true' : undefined}
                     onClick={() => setOpen(false)}
                   >
                     {label}
@@ -78,9 +75,10 @@ export function Header({ page }: Props) {
                   aria-current={page === 'investigacion' ? 'page' : undefined}
                   onClick={() => setOpen(false)}
                 >
-                  {t.nav.research}
+                  {lang === 'es' ? 'Investigación' : 'Research'}
                 </a>
               </li>
+              <li><a href={href('autor')} onClick={() => setOpen(false)}>{lang === 'es' ? 'Sobre el proyecto' : 'About'}</a></li>
             </ul>
           </nav>
           <div className="hdr-tools">
