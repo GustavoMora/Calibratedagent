@@ -74,7 +74,10 @@ export function Author({ page = 'explorar' }: { page?: 'explorar' | 'investigaci
       <div className="wrap author-grid">
         <div>
           <img className="portrait" src={base+'gustavo-mora.webp'} alt="Gustavo Mora" width="1254" height="1254" loading="lazy" />
-          <h2 className="author-name">Gustavo Mora</h2>
+          <h2 className="author-name">
+            <a href={base + (lang === 'en' ? 'iir/en.html' : 'iir/')} title="Information, Intelligence and Reality">Gustavo Mora →</a>
+          </h2>
+          <p className="note">Information, Intelligence and Reality</p>
           <details><summary>{lang === 'es' ? 'Trayectoria profesional' : 'Professional background'}</summary>
           <p className="note">{t.authorBioTitle}</p>
           {t.authorBio.map((paragraph) => (
