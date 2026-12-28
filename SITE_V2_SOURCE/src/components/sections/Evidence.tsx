@@ -103,13 +103,13 @@ export function Author({ page = 'explorar' }: { page?: 'explorar' | 'investigaci
           <span className="kicker">{lang === 'es' ? 'Sobre el proyecto' : 'About the project'}</span>
           <h2 className="story-title">{lang === 'es' ? 'Cómo empezó todo' : 'How it started'}</h2>
           {lang === 'es' ? <>
-            <p>Durante años trabajé en calidad de datos en banca. Antes de tomar una decisión, había que preguntarse si podíamos confiar en los datos. Cuando empecé a trabajar con agentes de IA, la pregunta cambió. ¿Cuándo podemos confiarles la decisión?</p>
-            <p>En mi tiempo libre volví a las matemáticas para intentar responderla. Lo más difícil fue poner por escrito mis supuestos y aceptar que, si cambiaba uno de ellos, también podía cambiar mi respuesta.</p>
-            <p>Así nació el manuscrito que dio origen a Calibrated Agent. Construí el laboratorio para que cualquiera pudiera cambiar esos supuestos y poner a prueba la idea conmigo.</p>
+            <p>Cuando empecé a usar agentes de IA, me pasaba algo curioso. A veces me preguntaban por un detalle que podían resolver solos. Otras veces daban por hecho algo que yo habría preferido que me consultaran.</p>
+            <p>¿Cómo explicarle a un agente cuál de esas dos cosas hacer? Pensé en dos pedidos casi idénticos. En uno, le pido que redacte un correo. En el otro, que lo envíe. Puede tener la misma duda en ambos casos, pero el costo de equivocarse cambia bastante.</p>
+            <p>Quise llevar esa intuición a las matemáticas. Después armé el laboratorio para que puedas cambiar los costos y ver en qué momento tomarías otra decisión.</p>
           </> : <>
-            <p>For years I worked in banking data quality. Before making a decision, we had to ask whether we could trust the data. When I started working with AI agents, the question changed. When can we trust them with the decision itself?</p>
-            <p>In my spare time, I went back to mathematics to look for an answer. The hard part was writing down my assumptions and accepting that changing just one could change my answer.</p>
-            <p>That question became the paper behind Calibrated Agent. I built the lab so anyone could change those assumptions and challenge the idea with me.</p>
+            <p>When I started using AI agents, I noticed something odd. Sometimes they asked me about a detail they could easily handle. Other times they made an assumption I would have liked them to check with me.</p>
+            <p>How would I teach an agent to tell the difference? Consider two nearly identical requests. In one, I ask it to draft an email. In the other, I ask it to send it. The agent might be equally unsure in both cases, but a mistake could cost quite a bit more in the second.</p>
+            <p>I wanted to put that intuition into mathematical terms. I then built the lab so you can change the costs and see when you would make a different decision.</p>
           </>}
           <div className="tour">
             <a href="https://doi.org/10.5281/zenodo.24096176">{lang === 'es' ? 'Preprint en español e inglés' : 'Spanish and English preprint'} · v4.2.1 ↗︎</a>

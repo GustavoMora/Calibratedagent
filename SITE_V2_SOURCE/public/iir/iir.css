@@ -383,3 +383,10 @@ footer{border-top:1px solid var(--line);padding:40px 0 70px}
 @media(max-width:940px){.top nav{display:none}.quarter{grid-template-columns:78px 1fr 1fr;gap:20px}.contents{grid-template-columns:repeat(2,1fr)}.hero{min-height:auto}.hero h1{font-size:8.7vw}}
 @media(max-width:740px){.hero,.split,.pair,.shelf{grid-template-columns:minmax(0,1fr);gap:26px}.hero{padding:40px 0 24px}.hero h1{font-size:clamp(55px,15.3vw,88px);margin:20px 0}.hero .lead{font-size:17px}.art{width:min(100%,400px);margin:auto}.art figcaption{margin-top:-6px}.quarter{grid-template-columns:1fr;gap:8px}.quarter .q{font-size:33px}.quarter h3{margin:3px 0 9px}.contents{grid-template-columns:1fr}.top .wrap{gap:6px}.brand{font-size:15px;gap:5px}.controls{gap:4px}.controls button,.controls a.btn{font-size:12px;min-height:36px;padding:7px 10px}.row{gap:10px}.row .btn{padding:12px 14px;font-size:14px}.map{padding:10px}.map text{font-size:15px}.map .fighead{font-size:11px}.split,.pair{margin:26px 0}.eyeline{font-size:11px}.top{position:sticky}dialog{padding:0;width:99%}.hero .row a{font-size:14px}}
 @media print{.top,.controls,.map details,button,dialog,.log{display:none!important}.map,article{break-inside:avoid}section{padding:20px 0}}
+
+.program{margin:34px 0 54px}
+.reach{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:1px solid var(--line-2);margin:15px 0 32px;padding:24px 0;gap:20px;color:var(--ink-2)}
+.reach b{display:block;font:clamp(46px,5.8vw,84px)/1.1 var(--serif);letter-spacing:-.02em;color:var(--ink)}
+.program h3{margin-top:32px}
+.program p{max-width:76ch}
+@media(max-width:600px){.reach{grid-template-columns:1fr;padding:15px 0;gap:10px}.reach>div{display:flex;align-items:center;gap:14px;font-size:15px}.reach b{min-width:108px;font-size:35px}}
